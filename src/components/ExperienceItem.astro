@@ -14,10 +14,10 @@ const { date, role, company, location, highlights, tags } = Astro.props;
 ---
 
 <article class="experience-item">
-    <span class="t-mono-sm c-accent">{date}</span>
     <h3 class="t-item">
         {role} · {company}
     </h3>
+    <span class="t-mono-sm c-accent">{date}</span>
     <p class="t-body-sm c-muted">{location}</p>
     <ul class="highlights t-body-sm c-muted">
         {highlights.map((highlight) => (
