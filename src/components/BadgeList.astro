@@ -1,0 +1,22 @@
+---
+import Badge from "@/components/Badge.astro";
+
+interface Props {
+    items: string[];
+}
+const { items } = Astro.props;
+---
+
+<div class="badges">
+    {items.map((item) => (
+        <Badge label={item} />
+    ))}
+</div>
+
+<style lang="scss">
+    .badges {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-8);
+    }
+</style>

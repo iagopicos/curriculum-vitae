@@ -1,5 +1,5 @@
 ---
-import Badge from "@/components/Badge.astro";
+import BadgeList from "@/components/BadgeList.astro";
 import { getLang, useTranslations } from "@/i18n/utils";
 
 const t = useTranslations(getLang(Astro.currentLocale));
@@ -18,12 +18,7 @@ const { name, description, tags, repo, site } = Astro.props;
 <article class="project-card">
     <h3 class="t-item">{name}</h3>
     <p class="t-body-sm c-muted">{description}</p>
-
-    <div class="badges">
-        {tags.map((tag) => (
-            <Badge label={tag} />
-        ))}
-    </div>
+    <BadgeList items={tags} />
     {(repo || site) && (
         <div class="links">
             {site && (
@@ -65,11 +60,6 @@ const { name, description, tags, repo, site } = Astro.props;
         margin-top: auto;
     }
 
-    .badges {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-8);
-    }
     .links {
         display: flex;
         flex-wrap: wrap;

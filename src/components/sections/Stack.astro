@@ -1,5 +1,5 @@
 ---
-import Badge from "@/components/Badge.astro";
+import BadgeList from "@/components/BadgeList.astro";
 import SectionTitle from "../SectionTitle.astro";
 import { getLang, useTranslations } from "@/i18n/utils";
 import { getCollection } from "astro:content";
@@ -23,11 +23,7 @@ const groups = entries.map((entry) => ({
         {groups.map((group) => (
             <div class="stack-group">
                 <h3 class="t-mono-sm c-muted">{group.label}</h3>
-                <div class="badges">
-                    {group.items.map((item) => (
-                        <Badge label={item} />
-                    ))}
-                </div>
+                <BadgeList items={group.items} />
             </div>
         ))}
     </div>
@@ -57,11 +53,5 @@ const groups = entries.map((entry) => ({
         display: flex;
         flex-direction: column;
         gap: var(--space-12);
-    }
-
-    .badges {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-8);
     }
 </style>
