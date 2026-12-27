@@ -1,5 +1,5 @@
 ---
-import Badge from "@/components/Badge.astro";
+import BadgeList from "@/components/BadgeList.astro";
 
 interface Props {
     date: string;
@@ -24,12 +24,7 @@ const { date, role, company, location, highlights, tags } = Astro.props;
             <li>{highlight}</li>
         ))}
     </ul>
-
-    <div class="badges">
-        {tags.map((tag) => (
-            <Badge label={tag} />
-        ))}
-    </div>
+    <BadgeList items={tags} />
 </article>
 
 <style lang="scss">
@@ -43,11 +38,6 @@ const { date, role, company, location, highlights, tags } = Astro.props;
         border-left: 1px solid var(--border-default);
     }
 
-    .badges {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-8);
-    }
     .highlights {
         display: flex;
         flex-direction: column;
