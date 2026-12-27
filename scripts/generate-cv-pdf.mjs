@@ -25,6 +25,7 @@ try {
             format: "A4",
             printBackground: true,
             preferCSSPageSize: true,
+            tagged: true,
         });
 
         console.log(`✓ ${target.file}`);
