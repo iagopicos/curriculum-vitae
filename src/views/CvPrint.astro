@@ -10,19 +10,17 @@ const t = useTranslations(lang);
 const labels = {
     es: {
         profile: "Perfil",
-        experience: "Experiencia",
-        project: "Proyecto destacado",
-        contact: "Contacto",
-        stack: "Stack",
+        experience: "Experiencia laboral",
+        project: "Proyectos",
+        stack: "Habilidades técnicas",
         education: "Formación",
         languages: "Idiomas",
     },
     en: {
         profile: "Profile",
-        experience: "Experience",
-        project: "Featured project",
-        contact: "Contact",
-        stack: "Stack",
+        experience: "Work experience",
+        project: "Projects",
+        stack: "Technical skills",
         education: "Education",
         languages: "Languages",
     },
@@ -92,132 +90,103 @@ const education = (await getCollection("education"))
     <div class="cv-page">
         <article class="cv-sheet">
             <header class="cv-header">
-                <p class="cv-prompt">$ whoami</p>
                 <h1 class="cv-name">{site.name}</h1>
                 <p class="cv-role">{site.role}</p>
+                <ul class="cv-contact">
+                    <li>{site.location}</li>
+                    <li>
+                        <a href={`mailto:${site.email}`}>{site.email}</a>
+                    </li>
+                    <li>
+                        <a href={site.linkedin}>{displayUrl(site.linkedin)}</a>
+                    </li>
+                    <li>
+                        <a href={site.github}>{displayUrl(site.github)}</a>
+                    </li>
+                </ul>
             </header>
 
             <div class="cv-body">
-                <div class="cv-main">
-                    <section class="cv-section">
-                        <h2 class="cv-title">
-                            <span>// 01</span> {labels.profile}
-                        </h2>
-                        <p class="cv-text">{profile}</p>
-                    </section>
+                <section class="cv-section">
+                    <h2 class="cv-title">{labels.profile}</h2>
+                    <p class="cv-text">{profile}</p>
+                </section>
 
-                    <section class="cv-section">
-                        <h2 class="cv-title">
-                            <span>// 02</span> {labels.experience}
-                        </h2>
-                        <div class="cv-timeline">
-                            {jobs.map((job) => (
-                                <article class="cv-job">
-                                    <p class="cv-meta">
-                                        <span class="cv-date">{job.date}</span>{" "}
-                                        · {job.location}
-                                    </p>
-                                    <h3 class="cv-job-title">
-                                        {job.role} · {job.company}
-                                    </h3>
-                                    <ul class="cv-highlights">
-                                        {job.highlights.map((h) => (
-                                            <li>{h}</li>
-                                        ))}
-                                    </ul>
-                                </article>
-                            ))}
-                        </div>
-                    </section>
-
-                    <section class="cv-section">
-                        <h2 class="cv-title">
-                            <span>// 03</span> {labels.project}
-                        </h2>
-                        {projects.map((project) => (
-                            <article class="cv-project">
+                <section class="cv-section">
+                    <h2 class="cv-title">{labels.experience}</h2>
+                    <div class="cv-timeline">
+                        {jobs.map((job) => (
+                            <article class="cv-job">
                                 <h3 class="cv-job-title">
-                                    {project.name}
-                                    {project.link && (
-                                        <a href={project.link} class="cv-link">
-                                            {displayUrl(project.link)}
-                                        </a>
-                                    )}
+                                    {job.role} · {job.company}
                                 </h3>
-                                <p class="cv-text">{project.description}</p>
-                                <ul class="cv-tags">
-                                    {project.tags.map((tag) => (
-                                        <li>{tag}</li>
+                                <p class="cv-meta">
+                                    <span class="cv-date">{job.date}</span> ·{" "}
+                                    {job.location}
+                                </p>
+                                <ul class="cv-highlights">
+                                    {job.highlights.map((h) => (
+                                        <li>{h}</li>
                                     ))}
                                 </ul>
                             </article>
                         ))}
-                    </section>
-                </div>
+                    </div>
+                </section>
 
-                <aside class="cv-side">
-                    <section class="cv-section">
-                        <h2 class="cv-side-title">{labels.contact}</h2>
-                        <ul class="cv-list">
-                            <li>{site.location}</li>
-                            <li>
-                                <a
-                                    href={`mailto:${site.email}`}
-                                    class="cv-email"
-                                >
-                                    {site.email}
-                                </a>
-                            </li>
-                            <li>
-                                <a href={site.github}>
-                                    {displayUrl(site.github)}
-                                </a>
-                            </li>
-                            <li>
-                                <a href={site.linkedin}>
-                                    {displayUrl(site.linkedin)}
-                                </a>
-                            </li>
-                        </ul>
-                    </section>
+                <section class="cv-section">
+                    <h2 class="cv-title">{labels.project}</h2>
+                    {projects.map((project) => (
+                        <article class="cv-project">
+                            <h3 class="cv-job-title">
+                                {project.name}
+                                {project.link && (
+                                    <a href={project.link} class="cv-link">
+                                        {displayUrl(project.link)}
+                                    </a>
+                                )}
+                            </h3>
+                            <p class="cv-text">{project.description}</p>
+                            <p class="cv-meta">{project.tags.join(", ")}</p>
+                        </article>
+                    ))}
+                </section>
 
-                    <section class="cv-section">
-                        <h2 class="cv-side-title">{labels.stack}</h2>
+                <section class="cv-section">
+                    <h2 class="cv-title">{labels.stack}</h2>
+                    <div>
                         {stack.map((group) => (
-                            <div class="cv-group">
-                                <p class="cv-group-label">{group.label}</p>
-                                <ul class="cv-tags">
-                                    {group.items.map((item) => (
-                                        <li>{item}</li>
-                                    ))}
-                                </ul>
-                            </div>
+                            <p class="cv-text">
+                                <strong class="cv-strong">
+                                    {group.label}:
+                                </strong>{" "}
+                                {group.items.join(", ")}
+                            </p>
                         ))}
-                    </section>
+                    </div>
+                </section>
 
-                    <section class="cv-section">
-                        <h2 class="cv-side-title">{labels.education}</h2>
-                        {education.map((item) => (
-                            <div class="cv-group">
-                                <p class="cv-date">{item.period}</p>
-                                <p class="cv-strong">{item.degree}</p>
-                                <p class="cv-muted">{item.institution}</p>
-                            </div>
-                        ))}
-                    </section>
+                <section class="cv-section">
+                    <h2 class="cv-title">{labels.education}</h2>
+                    {education.map((item) => (
+                        <div class="cv-group">
+                            <p class="cv-strong">{item.degree}</p>
+                            <p class="cv-meta">
+                                <span class="cv-date">{item.period}</span> ·{" "}
+                                {item.institution}
+                            </p>
+                        </div>
+                    ))}
+                </section>
 
-                    <section class="cv-section">
-                        <h2 class="cv-side-title">{labels.languages}</h2>
-                        <ul class="cv-list">
-                            {languages.map(([name, level]) => (
-                                <li>
-                                    <span class="cv-strong">{name}</span> ·{" "}
-                                    {level}
-                                </li>
-                            ))}
-                        </ul>
-                    </section>
-                </aside>
+                <section class="cv-section">
+                    <h2 class="cv-title">{labels.languages}</h2>
+                    <p class="cv-text">
+                        {languages
+                            .map(([name, level]) => `${name} (${level})`)
+                            .join(", ")}
+                    </p>
+                </section>
             </div>
         </article>
     </div>
@@ -240,9 +209,6 @@ const education = (await getCollection("education"))
         --muted: #57534e;
         --accent: #c4402c;
         --line: #e2ddd9;
-        --side-bg: #f6f4f2;
-        --tag-bg: #fbe9e6;
-        --tag-ink: #9f3322;
 
         display: flex;
         flex-direction: column;
@@ -274,14 +240,8 @@ const education = (await getCollection("education"))
     /* Cabecera */
 
     .cv-header {
-        padding: 10mm 14mm 6mm;
+        padding: 8mm 14mm 4mm;
         border-bottom: 1.5pt solid var(--accent);
-    }
-
-    .cv-prompt {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5pt;
-        color: var(--accent);
     }
 
     .cv-name {
@@ -296,29 +256,22 @@ const education = (await getCollection("education"))
         color: var(--muted);
     }
 
-    /* Dos columnas */
+    .cv-contact {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1mm 5mm;
+        margin-top: 2mm;
+        font-size: 8.5pt;
+        color: var(--muted);
+    }
+
+    /* Una columna: el orden del texto en el PDF es el orden visual */
 
     .cv-body {
-        flex: 1;
-        display: flex;
-    }
-
-    .cv-main {
-        flex: 1;
         display: flex;
         flex-direction: column;
-        gap: 5mm;
-        padding: 6mm 8mm 8mm 14mm;
-    }
-
-    .cv-side {
-        flex: none;
-        width: 64mm;
-        display: flex;
-        flex-direction: column;
-        gap: 5mm;
-        padding: 6mm 8mm 8mm 7mm;
-        background: var(--side-bg);
+        gap: 3mm;
+        padding: 4mm 14mm;
     }
 
     /* Secciones */
@@ -326,31 +279,12 @@ const education = (await getCollection("education"))
     .cv-section {
         display: flex;
         flex-direction: column;
-        gap: 2.5mm;
+        gap: 1.8mm;
     }
 
     .cv-title {
         font-size: 12pt;
         font-weight: 600;
-
-        span {
-            font-family: "JetBrains Mono", monospace;
-            font-size: 8.5pt;
-            font-weight: 400;
-            color: var(--accent);
-        }
-    }
-
-    .cv-side-title {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 8.5pt;
-        font-weight: 400;
-        color: var(--accent);
-        text-transform: lowercase;
-
-        &::before {
-            content: "// ";
-        }
     }
 
     .cv-text {
@@ -362,7 +296,7 @@ const education = (await getCollection("education"))
     .cv-timeline {
         display: flex;
         flex-direction: column;
-        gap: 3.5mm;
+        gap: 2.6mm;
         padding-left: 4mm;
         border-left: 1pt solid var(--line);
     }
@@ -420,36 +354,7 @@ const education = (await getCollection("education"))
         }
     }
 
-    /* Badges */
-
-    .cv-tags {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1.5mm;
-
-        li {
-            padding: 0.4mm 1.8mm;
-            border-radius: 1mm;
-            background: var(--tag-bg);
-            color: var(--tag-ink);
-            font-family: "JetBrains Mono", monospace;
-            font-size: 7pt;
-        }
-    }
-
-    /* Barra lateral */
-
-    .cv-list {
-        display: flex;
-        flex-direction: column;
-        gap: 1.2mm;
-        font-size: 8.5pt;
-        color: var(--muted);
-    }
-
-    .cv-email {
-        white-space: nowrap;
-    }
+    /* Formación */
 
     .cv-group {
         display: flex;
@@ -457,20 +362,9 @@ const education = (await getCollection("education"))
         gap: 1mm;
     }
 
-    .cv-group-label {
-        font-family: "JetBrains Mono", monospace;
-        font-size: 7.5pt;
-        color: var(--muted);
-    }
-
     .cv-strong {
         font-weight: 600;
         color: var(--ink);
-    }
-
-    .cv-muted {
-        font-size: 8.5pt;
-        color: var(--muted);
     }
 
     /* Impresión */
